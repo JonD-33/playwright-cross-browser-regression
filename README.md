@@ -2,8 +2,6 @@
 Cross-browser regression test suite using Playwright (SauceDemo).
 
 
-# Playwright Regression Suite (QA Automation Portfolio)
-
 ## What this project is
 This project is a basic regression test suite built with Playwright.
 It automates core user flows and runs them across multiple browsers to catch regressions.
