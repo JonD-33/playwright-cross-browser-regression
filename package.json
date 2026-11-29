@@ -1,0 +1,15 @@
+{
+  "name": "playwright-cross-browser-regression",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cross-browser regression tests for SauceDemo using Playwright Test",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "report": "playwright show-report"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
