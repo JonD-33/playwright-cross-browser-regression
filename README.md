@@ -1,160 +1,95 @@
-# playwright-cross-browser-regression
-Cross-browser regression test suite using Playwright (SauceDemo).
+# Playwright Cross-Browser Regression Suite (TypeScript)
 
+A small regression suite built with Playwright Test that checks the core user flows of the [SauceDemo](https://www.saucedemo.com/) practice store in Chromium, Firefox and WebKit.
 
-## What this project is
-This project is a basic regression test suite built with Playwright.
-It automates core user flows and runs them across multiple browsers to catch regressions.
+## What the suite covers
 
-# Notes: I built this to practice how QA automation engineers design, run, and stabilize regression tests.
+All tests are in `tests/regression.spec.ts`. Each one starts from the login page with a fresh session, so the tests don't depend on each other.
 
----
+| Test | What it checks |
+| --- | --- |
+| Regression: login works | Signing in with valid credentials lands on the inventory page |
+| Regression: can add item to cart | Adding the Sauce Labs Backpack shows a cart badge with a count of 1 |
+| Regression: logout works | Logging out from the side menu returns to the login page |
 
-## Tools I used
-- Ubuntu 24.04 LTS (running in VirtualBox)
+`playwright.config.ts` runs every test in three browser projects (`chromium`, `firefox`, `webkit`), so one run gives 9 results.
+
+## Tech used
+
+- TypeScript
+- [Playwright Test](https://playwright.dev/) (`@playwright/test`)
 - Node.js and npm
-- Playwright Test
-- Browsers: Chromium, Firefox, WebKit
+- Developed on Ubuntu 24.04 LTS in VirtualBox
 
-# Notes: I used Playwright because it let me run the same regression suite across multiple browsers with consistent results.
+## Getting started
 
----
+You need Node.js 18 or newer.
 
-## What the regression suite covers
-1. Login functionality
-2. Adding an item to the cart
-3. Logging out
+```bash
+git clone https://github.com/JonD-33/playwright-cross-browser-regression.git
+cd playwright-cross-browser-regression
 
-Target site: https://www.saucedemo.com/
-
-Test credentials:
-- Username: standard_user
-- Password: secret_sauce
-
-# Notes: I used SauceDemo because it is a public demo application made for testing and automation practice.
-
----
-
-## Project setup (what I did, step by step)
-
-### Step 1: Opened a terminal
-Ctrl + Alt + T
-
-# Notes: I opened the terminal so I could run Node and Playwright commands directly in Ubuntu.
-
----
-
-### Step 2: Navigated to the project folder
-cd ~/qa/regression
-
-# Notes: I moved into the folder where I kept my QA automation projects so everything stayed organized.
-
----
-
-### Step 3: Installed project dependencies
 npm install
+npx playwright install --with-deps
+```
 
-# Notes: I installed the dependencies from package.json so the Playwright test runner and required packages were available.
+## Running the tests
 
----
+Run the whole suite in all three browsers:
 
-### Step 4: Installed Playwright browsers
-npx playwright install
-
-# Notes: I installed the Playwright managed browsers so my tests could run reliably in Chromium, Firefox, and WebKit.
-
----
-
-## How I ran the regression tests
-
-### Ran all regression tests
+```bash
 npx playwright test
+```
 
-# Notes: I ran the full regression suite to validate the project setup and verify cross browser behavior.
+Run one browser for quicker feedback:
 
----
-
-### Ran tests in a single browser for speed
-Chromium only:
+```bash
 npx playwright test --project=chromium
-
-Firefox only:
 npx playwright test --project=firefox
-
-WebKit only:
 npx playwright test --project=webkit
+```
 
-# Notes: I ran a single browser locally when I wanted faster feedback, then I ran all browsers to confirm cross browser stability.
+Run a single test by name while debugging:
 
----
-
-### Ran a single test by name while debugging
+```bash
 npx playwright test -g "login works"
+```
 
-# Notes: I used the -g option to isolate one test when I needed to debug a specific failure quickly.
+## Test reports
 
----
+Every run writes an HTML report. Open the latest one with:
 
-## Viewing test results
-
-### Generated an HTML test report
-npx playwright test --reporter=html
-
-# Notes: I generated the HTML report so I could review pass or fail results, errors, and browser specific behavior in a readable format.
-
----
-
-### Opened the HTML report
+```bash
 npx playwright show-report
+```
 
-# Notes: I opened the report to review the full run and confirm everything was green across all browsers.
+Screenshots are kept for failed tests, and a trace is recorded when a test is retried.
 
----
+## Test data
 
-## Example test explanation
+SauceDemo publishes its demo credentials on its own login page: username `standard_user`, password `secret_sauce`.
 
-import { test, expect } from '@playwright/test';
+## Project structure
 
-# Notes: I imported Playwright’s test runner and assertion tools so I could define tests and verify outcomes.
+```
+.
+├── tests/
+│   └── regression.spec.ts   # the regression tests
+├── playwright.config.ts     # browsers, reporter and runner settings
+├── package.json
+├── LICENSE
+└── README.md
+```
 
-test('Regression: login works', async ({ page }) => {
+`playwright-report/` and `test-results/` are created when you run the tests.
 
-# Notes: I created a regression test with a clear name so it was obvious what behavior the test was validating.
+## What this project demonstrates
 
-await page.goto('https://www.saucedemo.com/');
+- Designing independent regression tests around key user flows
+- Running one suite across Chromium, Firefox and WebKit
+- Using `data-test` selectors and Playwright's auto-waiting assertions (`toHaveURL`, `toBeVisible`, `toHaveText`) instead of fixed sleeps
+- Reading results in Playwright's HTML report
 
-# Notes: I navigated the automated browser to the login page to start the flow.
+## License
 
-await page.locator('[data-test="username"]').fill('standard_user');
-await page.locator('[data-test="password"]').fill('secret_sauce');
-
-# Notes: I filled in the login credentials using stable data-test selectors so the test would be less flaky.
-
-await page.locator('[data-test="login-button"]').click();
-
-# Notes: I triggered the login action through automated browser interaction, allowing the test to submit the form and proceed into the application.
-
-await expect(page).toHaveURL(/inventory/);
-
-# Notes: I asserted the URL changed to the inventory page because that confirms login succeeded.
-
----
-
-## Folder structure
-- tests/ contains the regression test files
-- playwright.config.ts defines browser and runner configuration
-- playwright-report/ contains generated HTML reports
-- test-results/ contains artifacts from test runs
-
-# Notes: I kept the tests and config in the standard Playwright structure so the project looks familiar to QA automation reviewers.
-
----
-
-## Why this project matters
-- Demonstrates regression test design
-- Shows cross browser automation
-- Uses stable selectors and proper waits
-- Produces readable test reports
-- Reflects real QA automation workflows
-
-# Notes: This project demonstrates how I approach regression automation in a way that mirrors real QA team workflows.
+MIT. See [LICENSE](LICENSE).
